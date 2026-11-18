@@ -8,6 +8,16 @@
 
 **Status:** early concept. The architecture, the bill of materials, the water and power math and a full set of renders are here. No prototype has been built yet, and there are real engineering problems still open ([help wanted](#status-early-concept-help-wanted)).
 
+> [!IMPORTANT]
+> ### [Start small: the Mini Cell](docs/mini-cell/README.md)
+> The smallest slice of the pod that is worth standing in front of, and the first piece we build. One glass cell, 8 ft by 3.5 ft, two arms on one shared rail. It cooks the steakhouse plate (steak sous vide then seared on the infrared charbroiler with a garlic herb butter puck, grilled asparagus, mashed potatoes), plates it with no hands, passes it out a window, then washes its own plates and tools. About 30 plates an hour in the digital twin (29 to 32 measured, against a design target of 30 to 40). Same rail, tool changer, station interface and recipe files as the full pod, so it grows into the pod by adding slices. The full pod plan below stays as it is.
+>
+> | | |
+> |---|---|
+> | **Status** | concept, Phase 0 (digital twin) underway: the sim runs, first numbers are in |
+> | **Read** | [Overview](docs/mini-cell/README.md) · [Plan](docs/mini-cell/PLAN.md) · [Experiments](docs/mini-cell/EXPERIMENTS.md) · [BOM](docs/mini-cell/BOM.md) · [Recipes](docs/mini-cell/RECIPES.md) · [Safety](docs/mini-cell/CELL-SAFETY.md) · [Scaling](docs/mini-cell/SCALING.md) |
+> | **This weekend** | the [$40 bag slitter test](docs/mini-cell/EXPERIMENTS.md#experiment-1-the-bag-slitter-test), the first of five cheap experiments that retire the hardest problems before any arm is bought |
+
 ![The Infinite Kitchen Pod on a city street at dusk](Images/web/09-street-pod-dusk.jpg)
 
 ### [Download the investor brochure (PDF)](https://nicedreamzapp.github.io/infinite-kitchen-pod/docs/infinite-kitchen-brochure-web.pdf)
@@ -167,6 +177,7 @@ Either way, the money not spent on buildout and rent is money that does not have
 | [docs/cip-hardware-sanitation-system.html](docs/cip-hardware-sanitation-system.html) | Interactive 3D view of the clean-in-place hardware ([open it live](https://nicedreamzapp.github.io/infinite-kitchen-pod/docs/cip-hardware-sanitation-system.html)) |
 | [docs/competition.md](docs/competition.md) | How the pod compares to commercial kitchen robots, with sourced prices |
 | [docs/retrofit-existing-kitchen.md](docs/retrofit-existing-kitchen.md) | Pod vs. dropping into an existing second-generation kitchen |
+| [docs/mini-cell/README.md](docs/mini-cell/README.md) | **Start small: the Mini Cell.** The two-arm, one-plate, self-washing slice of the pod: plan, experiments, BOM, recipes, safety and scaling |
 
 ## Status: early concept, help wanted
 

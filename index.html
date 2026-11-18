@@ -89,6 +89,31 @@ nav.top .wrap{display:flex;align-items:center;justify-content:space-between;heig
 .owner .num{font-size:clamp(36px,4vw,54px)}
 .note{margin-top:18px;font-size:14px;color:var(--dim);max-width:760px}
 
+/* mini cell card */
+.minicell{padding:0 0 clamp(80px,10vw,130px)}
+.mc-card{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,4vw,60px);align-items:center;border-radius:26px;padding:clamp(28px,4vw,52px);border:1px solid rgba(217,178,111,.55);background:linear-gradient(160deg,rgba(217,178,111,.18),rgba(224,121,74,.07) 45%,rgba(239,232,220,.02) 100%);box-shadow:0 30px 90px rgba(0,0,0,.5),inset 0 0 0 1px rgba(217,178,111,.08);overflow:hidden;color:var(--cream);transition:transform .3s,border-color .3s,box-shadow .3s;min-width:0}
+.mc-card::before{content:"";position:absolute;top:-45%;right:-15%;width:58%;aspect-ratio:1;background:radial-gradient(circle,rgba(217,178,111,.3),transparent 62%);pointer-events:none}
+.mc-card:hover{transform:translateY(-4px);border-color:var(--gold2);box-shadow:0 40px 110px rgba(0,0,0,.6),0 0 70px rgba(217,178,111,.2);color:var(--cream)}
+.mc-card .eyebrow{display:block}
+.mc-card h2{font-size:clamp(30px,3.8vw,50px);margin:14px 0 16px}
+.mc-card h2 em{font-style:italic;color:var(--gold2)}
+.mc-card .lede{margin-bottom:22px;max-width:560px}
+.mc-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.mc-chips span{display:inline-flex;align-items:center;gap:6px;font:600 12px/1 var(--sans);letter-spacing:.04em;padding:8px 12px;border-radius:999px;border:1px solid rgba(217,178,111,.35);color:var(--gold2);background:rgba(11,10,9,.35);white-space:nowrap}
+.mc-chips b{color:var(--cream);font-weight:600}
+.mc-card .btn{pointer-events:none}
+.mc-card:hover .btn{transform:translateY(-2px)}
+.mc-card:hover .arrow{transform:translateX(4px)}
+.mc-art{position:relative;min-width:0}
+.mc-art svg{display:block;width:100%;height:auto}
+.mc-art text{font-family:var(--sans)}
+.mc-art .zl{font-size:11px;font-weight:600;letter-spacing:.12em;fill:var(--gold2)}
+.mc-art .zl.d{fill:#c9e6f7}
+.mc-art .sm{font-size:10.5px;fill:var(--mute)}
+.mc-art .cap{font-size:11px;letter-spacing:.14em;fill:var(--dim)}
+.mc-art .st{fill:rgba(239,232,220,.05);stroke:rgba(239,232,220,.22)}
+.mc-art .car{font-size:12px;font-weight:700;fill:var(--ink)}
+
 /* features */
 .feature{padding:clamp(56px,8vw,110px) 0;position:relative}
 .feature .grid{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(36px,6vw,90px);align-items:center}
@@ -228,6 +253,8 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
   .navlinks a:not(.pill){display:none}
   .feature .grid,.feature.flip .grid{grid-template-columns:1fr;gap:30px}
   .feature.flip .media{order:0}
+  .mc-card{grid-template-columns:1fr;gap:26px}
+  .mc-art{order:-1}
   .deploy,.duo,.menu,.cookgrid{grid-template-columns:1fr}
   .menuimg{max-width:520px}
   .cuis.four{grid-template-columns:1fr 1fr}
@@ -249,6 +276,8 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
   .stat .lbl{font-size:13.5px}
   .est{display:block;width:max-content;margin:8px 0 0}
   .cmp,.docs,.cuis,.cuis.four{grid-template-columns:1fr}
+  .mc-card{padding:24px 20px 26px;border-radius:20px}
+  .mc-card .btn{width:100%;justify-content:center}
   .pg{width:72vw}
   .mrow h4{font-size:19px}
   .pr b{font-size:24px}
@@ -270,6 +299,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
     <a class="brand" href="#top">Infinite <b>Kitchen</b> Pod</a>
     <div class="navlinks">
       <a href="#mission">Mission</a>
+      <a href="mini-cell.html">Mini Cell</a>
       <a href="#how">How it works</a>
       <a href="#menu">Menu</a>
       <a href="#compare">Compare</a>
@@ -324,6 +354,53 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
       </div>
       <p class="note rv">From the revised brochure. These are early estimates built on list prices. The audit uses more conservative figures, and <a href="https://github.com/nicedreamzapp/infinite-kitchen-pod/issues/8">reconciling them</a> is an open issue.</p>
     </div>
+  </div>
+</section>
+
+<section class="minicell" id="mini-cell">
+  <div class="wrap">
+    <div class="rv"><a class="mc-card" href="mini-cell.html">
+      <div class="mc-copy">
+        <span class="eyebrow">Start small: the Mini Cell</span>
+        <h2>The smallest kitchen that cooks, plates <em>and washes up.</em></h2>
+        <p class="lede">Two arms on one rail in an 8 by 3.5 foot glass cell. It grills a steak dinner with asparagus and mashed potatoes, plates it with no hands, then washes its own plates and tools. A real slice of the full pod that scales straight up, and the first thing we build.</p>
+        <div class="mc-chips"><span><b>28</b> sq ft</span><span><b>2</b> arms, 1 rail</span><span><b>About 30</b> plates/hr in the sim</span><span>Cold mock cell <b>$3k to $6k</b></span><span>Hot demo <b>$38k to $47k</b></span></div>
+        <span class="btn btn-gold">Explore the Mini Cell <span class="arrow">&rarr;</span></span>
+      </div>
+      <div class="mc-art" aria-hidden="true">
+        <svg viewBox="0 0 520 300">
+          <defs>
+            <pattern id="mch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="rgba(241,217,166,.5)" stroke-width="1.5"/></pattern>
+            <linearGradient id="mcg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="rgba(239,232,220,.07)"/><stop offset="1" stop-color="rgba(239,232,220,.01)"/></linearGradient>
+          </defs>
+          <rect x="10" y="10" width="500" height="280" rx="18" fill="url(#mcg)" stroke="rgba(239,232,220,.16)"/>
+          <text class="cap" x="26" y="34">8 FT X 3.5 FT GLASS CELL</text>
+          <text class="cap" x="494" y="34" text-anchor="end">PLAN VIEW</text>
+          <rect x="30" y="52" width="312" height="22" rx="5" fill="rgba(217,178,111,.16)" stroke="rgba(217,178,111,.5)"/>
+          <text class="zl" x="40" y="67">COOK ARM ZONE</text>
+          <rect x="268" y="80" width="222" height="22" rx="5" fill="rgba(143,195,230,.14)" stroke="rgba(143,195,230,.5)"/>
+          <text class="zl d" x="480" y="95" text-anchor="end">DISH ARM ZONE</text>
+          <rect x="268" y="48" width="74" height="58" rx="5" fill="url(#mch)" stroke="#f1d9a6" stroke-dasharray="4 3"/>
+          <text class="sm" x="305" y="122" text-anchor="middle">shared handoff</text>
+          <line x1="30" y1="140" x2="490" y2="140" stroke="rgba(239,232,220,.4)" stroke-width="4" stroke-linecap="round"/>
+          <g stroke="rgba(239,232,220,.35)"><line x1="30" y1="135" x2="30" y2="145"/><line x1="95" y1="135" x2="95" y2="145"/><line x1="160" y1="135" x2="160" y2="145"/><line x1="225" y1="135" x2="225" y2="145"/><line x1="290" y1="135" x2="290" y2="145"/><line x1="355" y1="135" x2="355" y2="145"/><line x1="420" y1="135" x2="420" y2="145"/><line x1="490" y1="135" x2="490" y2="145"/></g>
+          <rect x="130" y="130" width="40" height="20" rx="6" fill="#d9b26f"/><text class="car" x="150" y="144" text-anchor="middle">C</text>
+          <rect x="400" y="130" width="40" height="20" rx="6" fill="#8fc3e6"/><text class="car" x="420" y="144" text-anchor="middle">D</text>
+          <rect class="st" x="30" y="168" width="60" height="80" rx="8"/><text class="sm" x="60" y="204" text-anchor="middle">cold +</text><text class="sm" x="60" y="218" text-anchor="middle">bath</text>
+          <rect class="st" x="96" y="168" width="124" height="80" rx="8" stroke="rgba(224,121,74,.6)"/><text class="sm" x="158" y="204" text-anchor="middle">980°F grill</text><text class="sm" x="158" y="218" text-anchor="middle">4 lanes, 2 baskets</text>
+          <rect class="st" x="226" y="168" width="58" height="80" rx="8"/><text class="sm" x="255" y="204" text-anchor="middle">mash +</text><text class="sm" x="255" y="218" text-anchor="middle">butter</text>
+          <rect class="st" x="290" y="168" width="58" height="80" rx="8" stroke="rgba(241,217,166,.7)"/><text class="sm" x="319" y="204" text-anchor="middle">plating</text><text class="sm" x="319" y="218" text-anchor="middle">turntable</text>
+          <rect class="st" x="354" y="168" width="30" height="80" rx="8"/><text class="sm" transform="translate(372 208) rotate(-90)" text-anchor="middle">window</text>
+          <rect class="st" x="390" y="168" width="100" height="18" rx="5"/><text class="sm" x="440" y="181" text-anchor="middle">drying rack</text>
+          <rect class="st" x="390" y="192" width="30" height="56" rx="7"/><text class="sm" transform="translate(407 220) rotate(-90)" text-anchor="middle">scrape</text>
+          <rect class="st" x="425" y="192" width="30" height="56" rx="7"/><text class="sm" transform="translate(442 220) rotate(-90)" text-anchor="middle">dip</text>
+          <rect class="st" x="460" y="192" width="30" height="56" rx="7"/><text class="sm" transform="translate(477 220) rotate(-90)" text-anchor="middle">wash</text>
+          <line x1="34" y1="268" x2="480" y2="268" stroke="#d9b26f" stroke-width="1.2"/><path d="M480 263 L490 268 L480 273 Z" fill="#d9b26f"/>
+          <text class="cap" x="30" y="284">RAW</text>
+          <text class="cap" x="490" y="284" text-anchor="end">CLEAN</text>
+        </svg>
+      </div>
+    </a></div>
   </div>
 </section>
 

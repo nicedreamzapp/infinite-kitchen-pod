@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Mini Cell | The smallest Infinite Kitchen that cooks, plates and washes</title>
+<meta name="description" content="The Mini Cell is the smallest display-worthy slice of the Infinite Kitchen Pod: two arms on one rail in an 8 by 3.5 ft glass cell that cooks steak, asparagus and mashed potatoes, plates it, and washes its own dishes.">
+<meta property="og:title" content="The Mini Cell | Infinite Kitchen Pod">
+<meta property="og:description" content="Two arms, one rail, 28 square feet. Steak, asparagus and mashed potatoes, plated and washed with no hands. The first slice of the full pod.">
+<meta property="og:image" content="https://nicedreamzapp.github.io/infinite-kitchen-pod/Images/web/mini-cell-sim.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0a09">
+<style>
+:root{
+  --ink:#0b0a09; --ink2:#12110f; --ink3:#1a1815; --line:rgba(239,232,220,.12);
+  --cream:#efe8dc; --mute:#a9a093; --dim:#7a7368;
+  --gold:#d9b26f; --gold2:#f1d9a6; --ember:#e0794a; --wash:#8fc3e6; --wash2:#c9e6f7;
+  --serif:"Iowan Old Style","New York","Palatino Linotype",Palatino,ui-serif,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --wrap:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--cream);font:400 17px/1.65 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--gold2);text-decoration:none}
+a:hover{color:#fff}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 28px}
+.eyebrow{font:600 12px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(34px,5vw,60px);line-height:1.04}
+h3{font-size:clamp(24px,2.6vw,32px);line-height:1.15}
+p{margin:0 0 1em}
+.lede{font-size:clamp(18px,1.6vw,21px);color:#d8d0c3;line-height:1.6}
+.muted{color:var(--mute)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font:600 15px/1 var(--sans);letter-spacing:.02em;transition:transform .25s,background .25s,color .25s,border-color .25s}
+.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold) 55%,#b58a45);color:#1a1307;box-shadow:0 10px 40px rgba(217,178,111,.25)}
+.btn-gold:hover{color:#1a1307;transform:translateY(-2px)}
+.btn-ghost{border:1px solid rgba(239,232,220,.35);color:var(--cream);background:rgba(11,10,9,.25);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.btn-ghost:hover{border-color:var(--cream)}
+.arrow{transition:transform .25s}.btn:hover .arrow{transform:translateX(4px)}
+
+/* nav */
+nav.top{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.top.solid{background:rgba(11,10,9,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+nav.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font:500 19px/1 var(--serif);color:var(--cream);letter-spacing:.01em;white-space:nowrap}
+.brand b{color:var(--gold);font-weight:500}
+.navlinks{display:flex;gap:26px;font-size:14px}
+.navlinks a{color:var(--mute)}.navlinks a:hover{color:var(--cream)}
+.navlinks .pill{color:var(--gold2);border:1px solid rgba(217,178,111,.45);padding:7px 14px;border-radius:999px}
+
+/* hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:var(--ink)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%;transform:scale(1.06);animation:drift 18s ease-out forwards}
+@keyframes drift{to{transform:scale(1)}}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 70% 40%,rgba(217,178,111,.22),transparent 65%),radial-gradient(ellipse 50% 50% at 20% 80%,rgba(224,121,74,.12),transparent 60%),linear-gradient(rgba(239,232,220,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(239,232,220,.045) 1px,transparent 1px);background-size:100% 100%,100% 100%,64px 64px,64px 64px}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,9,.55) 0%,rgba(11,10,9,.1) 30%,rgba(11,10,9,.55) 62%,var(--ink) 100%),linear-gradient(90deg,rgba(11,10,9,.88) 0%,rgba(11,10,9,.55) 38%,rgba(11,10,9,0) 68%)}
+.hero.noimg{min-height:0}
+.hero.noimg::after{background:linear-gradient(180deg,rgba(11,10,9,0) 0%,rgba(11,10,9,0) 60%,var(--ink) 100%)}
+.hero .wrap{position:relative;z-index:2;padding-top:140px;padding-bottom:clamp(56px,9vh,110px)}
+.hero.noimg .wrap{padding-top:clamp(120px,16vh,170px)}
+.hero h1{font-size:clamp(46px,7.6vw,104px);line-height:.96;max-width:12ch;margin:22px 0 26px}
+.hero h1 em{font-style:italic;color:var(--gold2)}
+.tagline{display:flex;flex-wrap:wrap;gap:10px 22px;font:500 clamp(15px,1.5vw,18px)/1.3 var(--sans);color:var(--cream);margin-bottom:22px}
+.tagline span{display:inline-flex;align-items:center;gap:10px}
+.tagline span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.hero p.lede{max-width:620px}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.hero .fig{position:absolute;right:22px;bottom:22px;z-index:2}
+.fig{font:600 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--cream);background:rgba(11,10,9,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:8px 11px;border-radius:999px}
+.hero.noimg .fig{display:none}
+
+/* stats */
+.stats{padding:clamp(60px,8vw,100px) 0 clamp(60px,8vw,100px)}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.stat{padding:34px 28px 30px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0}
+.stat .num{font:400 clamp(40px,4.8vw,66px)/1 var(--serif);color:var(--cream);letter-spacing:-.02em;white-space:nowrap}
+.stat .num small{font-size:.42em;color:var(--gold);margin-left:4px;letter-spacing:0}
+.stat .lbl{margin-top:14px;font-size:15px;color:var(--mute);line-height:1.45}
+.stat.hl .num{background:linear-gradient(135deg,#fff3d6,var(--gold) 60%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.subhead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin:0 0 26px}
+.subhead h3{font-size:clamp(22px,2.2vw,28px)}
+.note{margin-top:18px;font-size:14px;color:var(--dim);max-width:760px}
+
+/* sections and cards */
+.section{padding:clamp(80px,10vw,130px) 0}
+.section .head{max-width:780px;margin-bottom:46px}
+.section .head h2{margin:16px 0 20px}
+.band{background:linear-gradient(180deg,var(--ink) 0%,var(--ink2) 12%,var(--ink2) 88%,var(--ink) 100%)}
+.card{background:linear-gradient(180deg,rgba(239,232,220,.045),rgba(239,232,220,.015));border:1px solid var(--line);border-radius:18px;padding:26px 24px;min-width:0}
+.card h4{margin:0 0 6px;font:500 21px/1.2 var(--serif)}
+.card .what{font-size:14.5px;color:var(--mute);margin-bottom:18px;line-height:1.5}
+.card.us{border-color:rgba(217,178,111,.5);background:linear-gradient(160deg,rgba(217,178,111,.16),rgba(217,178,111,.03) 60%)}
+.card.us h4{color:var(--gold2)}
+.tag{display:inline-block;font:600 10px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:5px 8px;border-radius:999px;border:1px solid var(--line);color:var(--dim);margin-bottom:14px}
+.card.us .tag{color:var(--gold);border-color:rgba(217,178,111,.4)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;font:600 12px/1 var(--sans);letter-spacing:.04em;padding:8px 12px;border-radius:999px;border:1px solid rgba(217,178,111,.35);color:var(--gold2);background:rgba(11,10,9,.35);white-space:nowrap}
+.chip b{color:var(--cream);font-weight:600}
+.chip.cool{border-color:rgba(143,195,230,.4);color:var(--wash2)}
+.points{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:14px}
+.points li{display:grid;grid-template-columns:22px 1fr;gap:12px;color:#d8d0c3;font-size:16px;line-height:1.5}
+.points li::before{content:"";width:22px;height:1px;background:var(--gold);margin-top:12px}
+.points b{color:var(--cream);font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,70px);align-items:start}
+
+/* layout diagram */
+.layout-wrap{border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,rgba(239,232,220,.04),rgba(239,232,220,.01));box-shadow:0 40px 90px rgba(0,0,0,.45);padding:clamp(14px,2vw,26px);overflow:hidden}
+.layout-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-color:rgba(217,178,111,.4) transparent}
+.layout-scroll:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.lay{display:block;width:100%;height:auto;min-width:0}
+.lay text{font-family:var(--sans)}
+.lay .cell{font-size:11.5px;letter-spacing:.14em;fill:var(--dim);text-transform:uppercase}
+.lay .zone{font-size:12.5px;font-weight:600;letter-spacing:.06em;fill:var(--gold2)}
+.lay .zone.d{fill:var(--wash2)}
+.lay .shared{font-size:11.5px;font-weight:600;letter-spacing:.06em;fill:var(--gold2)}
+.lay .nm{font-size:15px;font-weight:600;fill:var(--cream)}
+.lay .nmv{font-size:13.5px;font-weight:600;fill:var(--cream)}
+.lay .sb{font-size:11.5px;fill:var(--mute)}
+.lay .rk{font-size:12px;font-weight:600;fill:var(--wash2)}
+.lay .rail-lbl{font-size:11.5px;fill:var(--dim)}
+.lay .car{font-size:13px;font-weight:700;fill:var(--ink)}
+.lay .flow{font-size:11px;letter-spacing:.14em;fill:var(--gold);text-transform:uppercase}
+.lay .flowm{font-size:12px;fill:var(--mute)}
+.lay .in{font-size:11px;fill:var(--dim)}
+.lay .st{fill:rgba(239,232,220,.05);stroke:rgba(239,232,220,.18)}
+.lay .st.cook{stroke:rgba(217,178,111,.45)}
+.lay .st.dish{stroke:rgba(143,195,230,.45)}
+.lay .st.both{stroke:rgba(241,217,166,.7)}
+.swipe{display:none;margin:10px 0 0;font-size:13px;color:var(--dim)}
+.legend{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.legend .card{padding:18px 18px 16px}
+.legend .k{display:flex;justify-content:space-between;align-items:center;gap:10px;font:600 10.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.legend .k span:last-child{color:var(--dim);letter-spacing:.06em}
+.legend .k.d{color:var(--wash)}
+.legend h4{margin:10px 0 6px;font:500 18px/1.25 var(--serif);color:var(--cream)}
+.legend p{margin:0;font-size:14px;color:var(--mute);line-height:1.5}
+
+/* recipes */
+.recipes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.recipe{display:flex;flex-direction:column}
+.recipe .big{font:400 clamp(30px,3.2vw,40px)/1.05 var(--serif);color:var(--cream);margin:8px 0 4px}
+.recipe .big small{display:block;margin-top:6px;font:500 13px/1.4 var(--sans);color:var(--mute)}
+.steps{list-style:none;margin:18px 0 0;padding:0;counter-reset:s;display:grid;gap:10px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:26px 1fr;gap:8px;font-size:14.5px;color:#d8d0c3;line-height:1.5;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s,decimal-leading-zero);font:600 11px/1.9 var(--sans);color:var(--gold);letter-spacing:.06em}
+.trade{margin:16px 0 0;font-size:13.5px;color:var(--mute);line-height:1.5}
+.trade b{color:var(--cream);font-weight:600}
+
+/* cycle */
+.cycle{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:linear-gradient(180deg,rgba(239,232,220,.035),rgba(239,232,220,.01))}
+.cycle .row{display:grid;grid-template-columns:86px 1fr 1fr;border-top:1px solid var(--line)}
+.cycle .row:first-child{border-top:0;background:rgba(239,232,220,.04)}
+.cycle .row>div{padding:16px 18px;min-width:0;font-size:15px;line-height:1.5;color:#d8d0c3}
+.cycle .row>div+div{border-left:1px solid var(--line)}
+.cycle .t{font:400 20px/1 var(--serif);color:var(--gold2);white-space:nowrap}
+.cycle .t small{display:block;margin-top:4px;font:600 10px/1 var(--sans);letter-spacing:.14em;color:var(--dim)}
+.cycle .hd{font:600 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.cycle .hd.d{color:var(--wash)}
+.cycle .idle{color:var(--dim);font-style:italic}
+.cycle .row>div .who{display:none;font:600 10px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.cycle .row>div .who.d{color:var(--wash)}
+.cycle .grill{display:inline-block;margin-top:6px;font:600 10.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ember);border:1px solid rgba(224,121,74,.4);padding:5px 8px;border-radius:999px}
+.gantt{margin-top:22px;display:grid;gap:10px}
+.gl{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center;font-size:13px;color:var(--mute)}
+.gl .bar{position:relative;height:16px;border-radius:999px;background:rgba(239,232,220,.06);overflow:hidden}
+.gl .bar i{position:absolute;top:0;bottom:0;border-radius:999px}
+.gl .bar i.c{background:linear-gradient(90deg,var(--gold2),var(--gold))}
+.gl .bar i.d{background:linear-gradient(90deg,var(--wash2),var(--wash))}
+.gl .bar i.g{background:linear-gradient(90deg,#f0a07a,var(--ember))}
+.gl .bar i.sh{background:repeating-linear-gradient(45deg,rgba(241,217,166,.7) 0 4px,rgba(143,195,230,.7) 4px 8px)}
+.gscale{display:flex;justify-content:space-between;font-size:11px;color:var(--dim);letter-spacing:.08em;grid-column:2}
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
+.rules .card{padding:20px}
+.rules h4{font:500 18px/1.25 var(--serif);margin:0 0 8px}
+.rules p{margin:0;font-size:14px;color:var(--mute);line-height:1.5}
+
+/* roadmap */
+.road{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:ph}
+.phase{position:relative;display:flex;flex-direction:column}
+.phase .n{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:1px solid rgba(217,178,111,.5);font:400 20px/1 var(--serif);color:var(--gold2);margin-bottom:16px}
+.phase.us .n{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1307;border-color:transparent}
+.phase h4{font:500 22px/1.2 var(--serif);margin:0 0 4px}
+.phase .sub{font-size:14px;color:var(--mute);margin:0 0 14px;line-height:1.5}
+.phase .chips{margin:0 0 16px}
+.phase p.out{margin:auto 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:13.5px;color:#d8d0c3;line-height:1.5}
+.phase p.out b{color:var(--gold2);font-weight:600}
+.total{margin-top:22px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;border:1px solid rgba(217,178,111,.4);border-radius:18px;padding:22px 26px;background:linear-gradient(160deg,rgba(217,178,111,.12),rgba(217,178,111,.02))}
+.total .big{font:400 clamp(26px,3vw,38px)/1.1 var(--serif);color:var(--cream)}
+.total p{margin:6px 0 0;font-size:14.5px;color:var(--mute)}
+
+/* problems */
+.probs{display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px;counter-reset:pr}
+.prob{counter-increment:pr;display:grid;grid-template-columns:44px 1fr;gap:6px;padding:24px 0;border-top:1px solid var(--line);color:var(--cream);min-width:0}
+.prob::before{content:counter(pr,decimal-leading-zero);font:400 22px/1.2 var(--serif);color:var(--gold)}
+.prob h4{margin:0 0 6px;font:600 17px/1.35 var(--sans);color:var(--cream)}
+.prob p{margin:0 0 10px;font-size:14.5px;color:var(--mute);line-height:1.5}
+.prob .exp{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;margin-top:4px;font-size:14.5px;color:#d8d0c3;line-height:1.5}
+.prob .exp .chip{margin-top:1px}
+.prob .ifnot{margin:8px 0 0;font-size:13.5px;color:var(--dim)}
+.prob .ifnot b{color:var(--mute);font-weight:600}
+
+/* bom */
+.bom{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tier{display:flex;flex-direction:column}
+.tier .big{font:400 clamp(30px,3.4vw,44px)/1.05 var(--serif);color:var(--cream);margin:10px 0 4px}
+.tier .big small{display:block;margin-top:6px;font:500 13px/1.4 var(--sans);color:var(--mute)}
+.lines{list-style:none;margin:18px 0 0;padding:0;display:grid}
+.lines li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:14px;color:#d8d0c3;line-height:1.4}
+.lines li span:last-child{color:var(--gold2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.lines li.sum{border-top:1px solid rgba(217,178,111,.4);font-weight:600;color:var(--cream)}
+.tier .risk{margin:16px 0 0;font-size:13px;color:var(--dim);line-height:1.5}
+
+/* scaling */
+.scale{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;position:relative}
+.scale .card{position:relative}
+.scale .card::after{content:"";position:absolute;top:50%;right:-15px;width:12px;height:12px;border-top:1px solid var(--gold);border-right:1px solid var(--gold);transform:translateY(-50%) rotate(45deg)}
+.scale .card:last-child::after{display:none}
+.scale .k{font:600 10.5px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.scale h4{margin:10px 0 6px;font:500 22px/1.2 var(--serif)}
+.scale p{margin:0;font-size:14.5px;color:var(--mute);line-height:1.5}
+.scale .chips{margin-top:14px}
+.same{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:0 26px;counter-reset:p}
+.same div{counter-increment:p;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;color:#d8d0c3;display:grid;grid-template-columns:28px 1fr;gap:6px;min-width:0;line-height:1.5}
+.same div::before{content:counter(p,decimal-leading-zero);font:600 11px/1.9 var(--sans);color:var(--gold);letter-spacing:.06em}
+.same b{color:var(--cream);font-weight:600}
+
+/* docs */
+.docs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.doc{display:block;border:1px solid var(--line);border-radius:16px;padding:22px 22px 20px;transition:border-color .25s,transform .25s,background .25s;min-width:0}
+.doc:hover{border-color:rgba(217,178,111,.5);transform:translateY(-3px);background:rgba(239,232,220,.03)}
+.doc .k{font:600 10.5px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.doc h4{margin:12px 0 8px;font:500 19px/1.25 var(--serif);color:var(--cream)}
+.doc p{margin:0;font-size:14px;color:var(--mute);line-height:1.5}
+
+footer{border-top:1px solid var(--line);padding:56px 0 64px;margin-top:40px;color:var(--mute);font-size:14px}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
+footer h5{margin:0 0 12px;font:600 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--cream)}
+footer a{color:var(--mute)}footer a:hover{color:var(--cream)}
+footer .brand{display:block;margin-bottom:12px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* responsive */
+@media (max-width:1020px){
+  .statgrid{grid-template-columns:repeat(2,1fr)}
+  .recipes,.bom,.scale,.road,.docs,.legend{grid-template-columns:repeat(2,1fr)}
+  .rules{grid-template-columns:repeat(2,1fr)}
+  .scale .card::after{display:none}
+}
+@media (max-width:820px){
+  .navlinks a:not(.pill){display:none}
+  .two{grid-template-columns:1fr}
+  .probs,.same{grid-template-columns:1fr}
+  .lay{min-width:860px}
+  .swipe{display:block}
+  footer .wrap{grid-template-columns:1fr 1fr}
+  footer .wrap>div:first-child{grid-column:1/-1}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  .hero{min-height:0}
+  .hero img{height:calc(100vw + 40px);object-position:50% 50%}
+  .hero::after{background:linear-gradient(180deg,rgba(11,10,9,.4) 0px,rgba(11,10,9,0) 90px,rgba(11,10,9,0) calc(100vw - 120px),rgba(11,10,9,.85) calc(100vw - 10px),var(--ink) calc(100vw + 40px))}
+  .hero .wrap{padding-top:calc(100vw - 40px);padding-bottom:56px}
+  .hero.noimg .wrap{padding-top:110px}
+  .hero.noimg::after{background:linear-gradient(180deg,rgba(11,10,9,0),rgba(11,10,9,0) 60%,var(--ink) 100%)}
+  .hero .fig{display:none}
+  .cta .btn{flex:1 1 100%;justify-content:center}
+  .stat{padding:24px 16px 22px}
+  .stat .lbl{font-size:13.5px}
+  .recipes,.bom,.scale,.road,.docs,.legend,.rules{grid-template-columns:1fr}
+  .cycle .row{grid-template-columns:1fr}
+  .cycle .row:first-child{display:none}
+  .cycle .row>div+div{border-left:0;border-top:1px dashed var(--line)}
+  .cycle .row>div .who{display:block}
+  .cycle .t{font-size:22px;padding-bottom:4px}
+  .cycle .row>.t{padding:14px 18px 8px}
+  .cycle .row>div{padding:12px 18px 14px}
+  .gl{grid-template-columns:1fr;gap:6px}
+  .gscale{grid-column:1}
+  .total{grid-template-columns:1fr}
+  .prob .exp{grid-template-columns:1fr}
+  .prob .exp .chip{justify-self:start}
+  footer .wrap{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav class="top" id="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">Infinite <b>Kitchen</b> Pod</a>
+    <div class="navlinks">
+      <a href="#layout">Layout</a>
+      <a href="#recipes">Recipes</a>
+      <a href="#cycle">Cycle</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#problems">Hard problems</a>
+      <a href="#bom">BOM</a>
+      <a href="#scale">Scaling</a>
+      <a class="pill" href="index.html">Back to the pod</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <img src="Images/web/mini-cell-sim.jpg" alt="Simulation render of the Mini Cell: two robot arms on one rail inside a glass cell, with the grill, plating turntable and dishwasher along the counter" fetchpriority="high" onerror="this.style.display='none';this.parentNode.classList.add('noimg')">
+  <div class="wrap">
+    <span class="eyebrow">Start small, then scale straight up</span>
+    <h1>The <em>Mini Cell.</em></h1>
+    <div class="tagline"><span>Two arms, one rail</span><span>28 square feet</span><span>Cooks, plates and washes</span></div>
+    <p class="lede">The smallest display-worthy slice of the Infinite Kitchen. It does one thing all the way through: a steak dinner with grilled asparagus and mashed potatoes, plated with no hands, and then it washes its own plates and tools. Same rail, same tool changer, same station interface and same recipe files as the full pod, so nothing here gets thrown away when the pod gets built.</p>
+    <div class="cta">
+      <a class="btn btn-gold" href="#layout">See the layout <span class="arrow">&darr;</span></a>
+      <a class="btn btn-ghost" href="#roadmap">The build plan</a>
+    </div>
+  </div>
+  <span class="fig">Fig 10 / Mini Cell sim</span>
+</header>
+
+<main>
+
+<section class="stats">
+  <div class="wrap">
+    <div class="subhead rv"><h3>The whole cell in six numbers</h3><span class="muted" style="font-size:14px">Design targets and the first sim results, nothing built yet</span></div>
+    <div class="statgrid rv d1">
+      <div class="stat hl"><div class="num">8<small>x 3.5 ft</small></div><div class="lbl">glass cell, 7 ft tall, 28 square feet. A 6 ft version fits a tight window at 21 square feet.</div></div>
+      <div class="stat"><div class="num">2<small>arms</small></div><div class="lbl">a cook arm and a dish arm on one 7 ft rail, and they never pass each other</div></div>
+      <div class="stat"><div class="num">3.6<small>min</small></div><div class="lbl">from the first move to the pickup window, 150 seconds of it on the grill</div></div>
+      <div class="stat hl"><div class="num">29<small>to 32/hr</small></div><div class="lbl">plates an hour measured in the digital twin on one grill module, against a design target of 30 to 40; a booth demo runs at 12 to 15 so people can follow a plate</div></div>
+      <div class="stat"><div class="num">$3k<small>to $6k</small></div><div class="lbl">for the first real hardware, a cold mock cell, in 6 to 8 weeks</div></div>
+      <div class="stat"><div class="num">4<small>of 5</small></div><div class="lbl">hard problems retired before a single expensive arm is bought</div></div>
+    </div>
+    <p class="note rv">Raw lives at the left end, clean lives at the right end, and food only ever moves left to right. The two arms meet in exactly one place, across a finished, cooked plate.</p>
+  </div>
+</section>
+
+<section class="section band" id="layout">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow">The layout</span>
+      <h2>Six stations on one straight rail.</h2>
+      <p class="lede muted">One rail along the back wall, 7 feet of travel. Stations sit on a 30 inch deep counter in front of it. The cook arm sweeps left to right once per plate and never goes right of plating. The dish arm owns everything from plating to the drying rack. The plating turntable is the only place both arms work, and only one arm is ever there. The digital twin moved two things from the first sketch: the window's glass opening is 18 inches wide (54 to 72) because a 10 inch plate does not fit a 6 inch slot, so the plate rides out on a sliding tray; and the 18 inch wash zone is two rows deep, with the scrape brush and the dishwasher rack at the back and the return chute landing and the dip tank at the front.</p>
+    </div>
+    <div class="layout-wrap rv d1">
+      <div class="layout-scroll" tabindex="0" aria-label="Station layout diagram, scroll sideways on small screens">
+      <svg class="lay" viewBox="0 0 1000 470" role="img" aria-labelledby="layt layd">
+        <title id="layt">Mini Cell station layout along the rail</title>
+        <desc id="layd">Left to right: cold drawer and sous vide bath, infrared grill, mash and butter dispensers, plating turntable, pickup window with an 18 inch glass opening, then the wash zone in two rows (scrape brush and dishwasher at the back, return chute and dip tank at the front) with the drying rack above it. The cook arm zone covers 0 to 60 inches, the dish arm zone covers 48 to 84 inches, and the shared lease zone is 48 to 60 inches at the plating turntable.</desc>
+        <defs>
+          <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="8" height="8" fill="rgba(217,178,111,.07)"/>
+            <line x1="0" y1="0" x2="0" y2="8" stroke="rgba(241,217,166,.38)" stroke-width="2"/>
+          </pattern>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M0 0L10 5L0 10z" fill="#d9b26f"/>
+          </marker>
+          <linearGradient id="railg" x1="0" x2="1">
+            <stop offset="0" stop-color="rgba(239,232,220,.25)"/><stop offset=".5" stop-color="rgba(239,232,220,.5)"/><stop offset="1" stop-color="rgba(239,232,220,.25)"/>
+          </linearGradient>
+        </defs>
+
+        <!-- cell outline -->
+        <rect x="38" y="14" width="944" height="442" rx="16" fill="none" stroke="rgba(239,232,220,.14)" stroke-dasharray="6 6"/>
+        <text class="cell" x="52" y="36">Glass cell, 8 ft by 3.5 ft, 7 ft tall</text>
+        <text class="cell" x="968" y="36" text-anchor="end">Plan view, counter in front of the rail</text>
+
+        <!-- arm zones -->
+        <rect x="60" y="50" width="643" height="34" rx="6" fill="rgba(217,178,111,.16)" stroke="rgba(217,178,111,.5)"/>
+        <rect x="574.3" y="92" width="385.7" height="34" rx="6" fill="rgba(143,195,230,.14)" stroke="rgba(143,195,230,.5)"/>
+        <rect x="574.3" y="44" width="128.7" height="88" rx="6" fill="url(#hatch)" stroke="#f1d9a6" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <text class="zone" x="72" y="72">COOK ARM C, 0 to 60 in: tongs and baskets, never right of plating</text>
+        <text class="zone d" x="946" y="114" text-anchor="end">DISH ARM D, 48 to 84 in: plates and tools</text>
+        <text class="shared" x="638.6" y="150" text-anchor="middle">SHARED LEASE ZONE, 48 to 60 in</text>
+        <text class="sb" x="638.6" y="164" text-anchor="middle">one arm at a time, the other tucked</text>
+
+        <!-- rail -->
+        <line x1="60" y1="184" x2="960" y2="184" stroke="url(#railg)" stroke-width="6" stroke-linecap="round"/>
+        <g stroke="rgba(239,232,220,.45)" stroke-width="1">
+          <line x1="60" y1="178" x2="60" y2="190"/><line x1="188.6" y1="178" x2="188.6" y2="190"/><line x1="317.1" y1="178" x2="317.1" y2="190"/><line x1="445.7" y1="178" x2="445.7" y2="190"/><line x1="574.3" y1="178" x2="574.3" y2="190"/><line x1="703" y1="178" x2="703" y2="190"/><line x1="831.4" y1="178" x2="831.4" y2="190"/><line x1="960" y1="178" x2="960" y2="190"/>
+        </g>
+        <text class="rail-lbl" x="60" y="170">Rail, 7 ft travel, leased in 12 in segments plus one buffer</text>
+        <!-- carriages -->
+        <rect x="403" y="172" width="54" height="24" rx="7" fill="#d9b26f"/>
+        <text class="car" x="430" y="189" text-anchor="middle">C</text>
+        <path d="M430 196 L424 206 L436 206 Z" fill="#d9b26f"/>
+        <rect x="836" y="172" width="54" height="24" rx="7" fill="#8fc3e6"/>
+        <text class="car" x="863" y="189" text-anchor="middle">D</text>
+        <path d="M863 196 L857 206 L869 206 Z" fill="#8fc3e6"/>
+
+        <!-- stations -->
+        <rect class="st cook" x="60" y="222" width="126" height="118" rx="10"/>
+        <text class="nm" x="72" y="248">Cold drawer</text>
+        <text class="sb" x="72" y="268">+ sous vide bath</text>
+        <text class="sb" x="72" y="286">bagged steaks held</text>
+        <text class="sb" x="72" y="302">at 130 to 131°F</text>
+        <text class="sb" x="72" y="318">asparagus baskets</text>
+
+        <rect class="st cook" x="190" y="222" width="253" height="118" rx="10"/>
+        <text class="nm" x="202" y="248">IR grill, 980°F</text>
+        <text class="sb" x="202" y="268">24 in all-electric infrared charbroiler</text>
+        <text class="sb" x="202" y="286">4 steak lanes, 2 basket slots</text>
+        <text class="sb" x="202" y="302">bag slitter and red / blue tong holsters</text>
+        <text class="sb" x="202" y="318">at the left edge, camera above</text>
+
+        <rect class="st cook" x="447" y="222" width="125" height="118" rx="10"/>
+        <text class="nm" x="459" y="248">Mash + butter</text>
+        <text class="sb" x="459" y="268">heated piston</text>
+        <text class="sb" x="459" y="286">hopper, 150 g</text>
+        <text class="sb" x="459" y="302">chilled garlic</text>
+        <text class="sb" x="459" y="318">butter pucks</text>
+
+        <rect class="st both" x="576" y="222" width="125" height="118" rx="10"/>
+        <text class="nm" x="588" y="248">Plating</text>
+        <text class="sb" x="588" y="268">turntable, 3 stops</text>
+        <text class="sb" x="588" y="286">mash, butter,</text>
+        <text class="sb" x="588" y="302">steak landing</text>
+        <text class="sb" x="588" y="318">dirty tool shelf</text>
+
+        <rect class="st dish" x="705" y="222" width="60" height="118" rx="10"/>
+        <text class="nmv" transform="translate(739 281) rotate(-90)" text-anchor="middle">Pickup window</text>
+
+        <rect class="st dish" x="769" y="222" width="191" height="30" rx="8"/>
+        <text class="rk" x="864.5" y="241" text-anchor="middle">Drying rack = clean plates</text>
+
+        <rect class="st dish" x="769" y="258" width="92" height="38" rx="8"/>
+        <text class="rk" x="815" y="274" text-anchor="middle">Scrape</text><text class="sb" x="815" y="289" text-anchor="middle">back row</text>
+        <rect class="st dish" x="865" y="258" width="95" height="38" rx="8"/>
+        <text class="rk" x="912.5" y="274" text-anchor="middle">Dishwasher</text><text class="sb" x="912.5" y="289" text-anchor="middle">back row</text>
+        <rect class="st dish" x="769" y="300" width="92" height="40" rx="8"/>
+        <text class="rk" x="815" y="317" text-anchor="middle">Return chute</text><text class="sb" x="815" y="332" text-anchor="middle">front row</text>
+        <rect class="st dish" x="865" y="300" width="95" height="40" rx="8"/>
+        <text class="rk" x="912.5" y="317" text-anchor="middle">Dip tank</text><text class="sb" x="912.5" y="332" text-anchor="middle">front row</text>
+
+        <!-- counter and flow -->
+        <line x1="60" y1="352" x2="960" y2="352" stroke="rgba(239,232,220,.18)"/>
+        <line x1="70" y1="378" x2="946" y2="378" stroke="#d9b26f" stroke-width="1.5" marker-end="url(#arr)"/>
+        <text class="flow" x="60" y="404">Raw end</text>
+        <text class="flowm" x="510" y="404" text-anchor="middle">food moves left to right only, one plate per sweep</text>
+        <text class="flow" x="960" y="404" text-anchor="end">Clean end</text>
+
+        <!-- inch scale -->
+        <g stroke="rgba(239,232,220,.3)">
+          <line x1="60" y1="420" x2="60" y2="428"/><line x1="188.6" y1="420" x2="188.6" y2="428"/><line x1="445.7" y1="420" x2="445.7" y2="428"/><line x1="574.3" y1="420" x2="574.3" y2="428"/><line x1="703" y1="420" x2="703" y2="428"/><line x1="767.3" y1="420" x2="767.3" y2="428"/><line x1="960" y1="420" x2="960" y2="428"/>
+          <line x1="60" y1="424" x2="960" y2="424"/>
+        </g>
+        <text class="in" x="60" y="444" text-anchor="middle">0</text>
+        <text class="in" x="188.6" y="444" text-anchor="middle">12</text>
+        <text class="in" x="445.7" y="444" text-anchor="middle">36</text>
+        <text class="in" x="574.3" y="444" text-anchor="middle">48</text>
+        <text class="in" x="703" y="444" text-anchor="middle">60</text>
+        <text class="in" x="767.3" y="444" text-anchor="middle">66</text>
+        <text class="in" x="960" y="444" text-anchor="middle">84 in</text>
+      </svg>
+      </div>
+      <p class="swipe">Swipe sideways to see the whole rail.</p>
+    </div>
+
+    <div class="legend rv d2">
+      <div class="card"><div class="k"><span>Cook arm</span><span>0 to 12 in</span></div><h4>Cold drawer and sous vide bath</h4><p>A refrigerated drawer with bagged, seasoned steaks and per-portion asparagus baskets. The circulator bath sits right beside it under the counter, holding steaks at 130 to 131°F for up to four hours.</p></div>
+      <div class="card"><div class="k"><span>Cook arm</span><span>12 to 36 in</span></div><h4>Infrared grill</h4><p>A 24 inch all-electric infrared charbroiler at 980°F with four steak lanes and two basket slots. The bag slitter and the two tong holsters sit on its left edge; a camera above it checks crust color and catches a missed flip.</p></div>
+      <div class="card"><div class="k"><span>Cook arm</span><span>36 to 48 in</span></div><h4>Mash and butter</h4><p>A heated hopper with a piston portioner drops 150 g of mashed potatoes, and a small dropper places a chilled garlic herb butter puck. Both aim straight down at the plating turntable.</p></div>
+      <div class="card us"><div class="k"><span>Both arms</span><span>48 to 60 in</span></div><h4>Plating turntable</h4><p>Three positions: under the mash nozzle, under the butter dropper, and the landing spot for the steak and the asparagus tip. A shelf takes dirty tongs and baskets. The only shared station, leased to one arm at a time.</p></div>
+      <div class="card"><div class="k d"><span>Dish arm</span><span>60 to 66 in</span></div><h4>Pickup window</h4><p>A finished plate goes out here on a tray that slides through an 18 inch glass opening (54 to 72 in), because a 10 inch plate does not fit a 6 inch slot and the arm cannot reach the sill. A dirty plate comes back in on a return chute that drops straight into the wash, so the dish arm never carries dirt leftward.</p></div>
+      <div class="card"><div class="k d"><span>Dish arm</span><span>66 to 76 in, back row</span></div><h4>Scrape</h4><p>A spinning brush over a waste chute clears the plate before it goes into the machine.</p></div>
+      <div class="card"><div class="k d"><span>Dish arm</span><span>76 to 84 in, front row</span></div><h4>Dip tank</h4><p>A 20 second spray and sanitizer dip for tongs and baskets between orders. Ultrasonics stay off until a test says they are needed.</p></div>
+      <div class="card"><div class="k d"><span>Dish arm</span><span>76 to 84 in, back row</span></div><h4>Dishwasher</h4><p>An NSF-listed undercounter high-temp dishwasher. A 2 to 3 minute cycle with a 180°F final rinse, loaded and unloaded by the dish arm. Every health inspector already knows what it is.</p></div>
+      <div class="card"><div class="k d"><span>Dish arm</span><span>above the wash</span></div><h4>Drying rack</h4><p>Plates flash dry in a minute on the shelf above the dishwasher, and that shelf is also the clean plate stack that feeds plating, carried leftward at shelf height over the window.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="recipes">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow">The three recipes</span>
+      <h2>One dinner, done all the way through.</h2>
+      <p class="lede muted">Each item was chosen so that physics or a dispenser fixes the hard part, and the arm only has to place, flip and tip. That is what makes the cycle time fixed, and a fixed cycle time is what makes a schedule possible.</p>
+    </div>
+    <div class="recipes">
+      <div class="card recipe us rv">
+        <span class="tag">Main</span>
+        <h4>Steak</h4>
+        <div class="big">Sous vide, then sear <small>130 to 131°F bath, 60 to 90 s a side on the 980°F grill</small></div>
+        <ol class="steps">
+          <li>A person seasons and vacuum bags the steaks in the morning, ten minutes. They go into the bath under a standard sous vide plan and hold up to four hours.</li>
+          <li>Per order, the cook arm lifts a bag, drags it across a fixed razor slitter at the grill's edge, and tips the steak onto a lane.</li>
+          <li>One flip. Doneness comes from the bath plus a sear table by thickness class; the camera confirms crust color before it comes off.</li>
+          <li>Rested on the plate, then a chilled garlic herb butter puck lands on top so people watch it melt.</li>
+        </ol>
+        <p class="trade"><b>Trades:</b> no raw steak hitting the grate, a thinner bark than a full grill cook, a little drip loss, bag waste, and one mechanism (the slitter) that has to work every time. In return doneness is fixed by physics and the cycle time is fixed.</p>
+      </div>
+      <div class="card recipe rv d1">
+        <span class="tag">Side</span>
+        <h4>Grilled asparagus</h4>
+        <div class="big">Wire basket, one flip <small>a cooler lane of the same grill</small></div>
+        <ol class="steps">
+          <li>Trimmed, oiled and salted in the morning into a per-portion clamshell wire basket.</li>
+          <li>The basket handle is the gripper interface, so no tool change: the cooked tongs' jaw fits it.</li>
+          <li>The arm lays it on a cooler lane, flips it once by rotating the wrist 180° (nothing falls out of a closed basket), and tips it onto the plate.</li>
+          <li>The empty basket goes to the dirty shelf and then the dip tank.</li>
+        </ol>
+        <p class="trade"><b>Trades:</b> every basket is a dish to wash, and the basket shadows the char marks a little. In return spears never roll or drop through the grate.</p>
+      </div>
+      <div class="card recipe rv d2">
+        <span class="tag">Side</span>
+        <h4>Mashed potatoes</h4>
+        <div class="big">Hot held, dispensed <small>150 g per plate from a heated piston hopper</small></div>
+        <ol class="steps">
+          <li>Made in the morning, held hot in a heated hopper. Commercial sauce dispensers already do exactly this.</li>
+          <li>The turntable indexes the plate under the nozzle and a piston portioner drops 150 g.</li>
+          <li>Four hour hold, then the hopper dumps and a fresh batch goes in.</li>
+          <li>Garlic herb butter pucks ride in a chilled dropper beside it, placed on the rested steak.</li>
+        </ol>
+        <p class="trade"><b>Trades:</b> not made in front of the customer, and a hot-held texture rather than a just-whipped one. In return it is a dispenser, not a cook, and it never slows the grill.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section band" id="cycle">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow">The two-arm cycle</span>
+      <h2>One plate, start to window, in about 3.6 minutes.</h2>
+      <p class="lede muted">The steak is already in the bath. The cook arm (C) does one left-to-right sweep. The dish arm (D) sets the plate, loads the dishwasher and rinses tools while the grill does the waiting. The grill holds the steak for 150 seconds of the 215; the arms themselves are busy about 90 seconds (C) and 70 seconds (D), so four orders can overlap.</p>
+    </div>
+    <div class="cycle rv d1">
+      <div class="row"><div class="hd">Time</div><div class="hd">Cook arm C</div><div class="hd d">Dish arm D</div></div>
+      <div class="row"><div class="t">0<small>SEC</small></div><div><span class="who">Cook arm C</span>Basket from the cold drawer to grill lane 5.</div><div><span class="who d">Dish arm D</span>Clean plate from the drying rack to the turntable.</div></div>
+      <div class="row"><div class="t">15<small>SEC</small></div><div><span class="who">Cook arm C</span>Bag from the bath, across the slitter, steak onto lane 1. <span class="grill">Grill: side one, 75 s</span></div><div><span class="who d">Dish arm D</span>Turntable indexes, mash dispensed. Releases plating.</div></div>
+      <div class="row"><div class="t">35<small>SEC</small></div><div><span class="who">Cook arm C</span>Side one is searing. C fetches the next order's basket from the cold drawer.</div><div><span class="who d">Dish arm D</span>Loads dirty plates from the return chute into the dishwasher rack, closes the door.</div></div>
+      <div class="row"><div class="t">110<small>SEC</small></div><div><span class="who">Cook arm C</span>Flip the steak, flip the basket. <span class="grill">Grill: side two, 75 s</span></div><div><span class="who d">Dish arm D</span>Dip-rinses the previous order's tongs and basket, returns them to the holsters.</div></div>
+      <div class="row"><div class="t">185<small>SEC</small></div><div><span class="who">Cook arm C</span>Takes the plating lease. Steak to the plate with the cooked (blue) tongs; the butter puck drops.</div><div class="idle"><span class="who d">Dish arm D</span>Tucked, waiting for plating.</div></div>
+      <div class="row"><div class="t">200<small>SEC</small></div><div><span class="who">Cook arm C</span>Basket tipped onto the plate. Basket and tongs to the dirty shelf.</div><div class="idle"><span class="who d">Dish arm D</span>Tucked, waiting for plating.</div></div>
+      <div class="row"><div class="t">215<small>SEC</small></div><div><span class="who">Cook arm C</span>Releases plating and heads left for the next order.</div><div><span class="who d">Dish arm D</span>Plate to the window. Dirty tools from the shelf to the dip tank.</div></div>
+    </div>
+    <div class="gantt rv d2" aria-label="Bars showing who is busy across the 215 second cycle">
+      <div class="gl"><span>Grill lane 1</span><div class="bar"><i class="g" style="left:7%;width:79%"></i></div></div>
+      <div class="gl"><span>Grill basket slot</span><div class="bar"><i class="g" style="left:0;width:93%;opacity:.6"></i></div></div>
+      <div class="gl"><span>Cook arm C</span><div class="bar"><i class="c" style="left:0;width:14%"></i><i class="c" style="left:16%;width:8%"></i><i class="c" style="left:51%;width:5%"></i><i class="c" style="left:86%;width:14%"></i></div></div>
+      <div class="gl"><span>Dish arm D</span><div class="bar"><i class="d" style="left:0;width:12%"></i><i class="d" style="left:16%;width:20%"></i><i class="d" style="left:51%;width:12%"></i><i class="d" style="left:100%;width:0"></i></div></div>
+      <div class="gl"><span>Plating lease</span><div class="bar"><i class="sh" style="left:0;width:12%"></i><i class="sh" style="left:86%;width:14%"></i></div></div>
+      <div class="gl"><span></span><div class="gscale"><span>0 s</span><span>60 s</span><span>120 s</span><span>180 s</span><span>215 s</span></div></div>
+    </div>
+    <p class="note rv">The grill is the limit, not the arms. Four steak lanes at 2.5 to 3 minutes each is 80 steaks an hour on paper; with lane changeover and the arms' own time the design estimate is 30 to 40 plates an hour steady. The digital twin measured 29 an hour at a 30 an hour order rate with a flat queue, and 32 an hour at the ceiling, so about 30 is the honest number for one grill module today. The full pod's 90 an hour comes from three grill modules and one more cooking arm on a longer rail, not from a faster arm.</p>
+
+    <div class="rules rv">
+      <div class="card"><h4>Arms never pass</h4><p>C always stays left of D on the rail. That one rule is the whole collision model, and it scales: arm i is always left of arm i+1, each arm has a home station, and neighbours share exactly one handoff station.</p></div>
+      <div class="card"><h4>Rail leases</h4><p>The rail is cut into 12 inch segments. A carriage must hold a lease on every segment it is about to enter plus one buffer segment, granted in rail order, so two carriages can never hold adjacent leases while moving toward each other.</p></div>
+      <div class="card"><h4>Station leases and the tucked pose</h4><p>A station lease means "my arm is reaching into this volume." In the shared plating band only one can exist at a time, and the other arm must be folded above the rail before it may hold a rail lease inside the band.</p></div>
+      <div class="card"><h4>No deadlock, hard stops</h4><p>Every cook job is a left-to-right sweep that ends by releasing plating, and every dish job begins by waiting for it. Mechanical end-stops at each zone limit back up the software, and the cell door interlocks to both arms.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="roadmap">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow">The roadmap</span>
+      <h2>Six phases, from a free simulation to the full pod.</h2>
+      <p class="lede muted">Cheap steps first. The sim and the cold mock cell cost under $6,000 together and retire four of the five hard problems before any real cobot is bought.</p>
+    </div>
+    <div class="road">
+      <div class="card phase rv"><span class="n">0</span><h4>Digital twin</h4><p class="sub">A physics sim of the six stations as boxes, two generic 6-axis arms on a rail, the lease scheduler and the recipe format.</p><div class="chips"><span class="chip"><b>2 to 3</b> weeks</span><span class="chip"><b>$0 to $200</b></span></div><p class="out"><b>Output:</b> the timed cycle verified, plates per hour measured, a clean video for the pitch, and the layout frozen. First run: 219 s to the window, 29 to 32 plates an hour, zero collisions, and two layout corrections (the window and the wash rows).</p></div>
+      <div class="card phase us rv d1"><span class="n">1</span><h4>Cold mock cell</h4><p class="sub">An 8 ft aluminum frame, a 2 m belt-driven rail with two self-propelled carriages, two low-cost arms, foam steaks, real stainless plates, the printed fork gripper, the magnetic tool changer, the turntable and the slitter fixture. No heat.</p><div class="chips"><span class="chip"><b>6 to 8</b> weeks</span><span class="chip"><b>$3k to $6k</b></span></div><p class="out"><b>Output:</b> the recipe pipeline running end to end on real hardware. Problems 2 and 4 retired, problem 1 tested on real bags.</p></div>
+      <div class="card phase rv d2"><span class="n">2</span><h4>Hot single station</h4><p class="sub">One real arm (an AgileX PiPER, 1.5 kg payload) with its heat shield, the 24 in electric IR charbroiler and whichever hood the venue needs, the circulator bath and sealer, the cold drawer, the stainless slitter and the over-grill camera. Real steaks; the rest of the cell stays cold.</p><div class="chips"><span class="chip"><b>2 to 3</b> months</span><span class="chip"><b>$12k to $20k</b></span></div><p class="out"><b>Output:</b> 100 steaks in a row seared to spec without a hand in the cell, the thermal envelope measured, the sear table built. Problems 1, 3 and 5 retired.</p></div>
+      <div class="card phase rv"><span class="n">3</span><h4>Full hot cell and display finish</h4><p class="sub">The second real arm, the mash and butter station, the wash station with the undercounter high-temp dishwasher, the pickup window, the glass enclosure and lighting, the order screen, spray balls for the end-of-day wash of the cell itself, the safety package, 8 hour unattended runs and a 500-plate reliability count.</p><div class="chips"><span class="chip"><b>3 to 4</b> months</span><span class="chip"><b>$25k to $35k</b></span></div><p class="out"><b>Output:</b> a cell that can stand in a window and wash its own dishes for a whole shift. Phases 2 and 3 together are the $38k to $47k hot demo BOM.</p></div>
+      <div class="card phase rv d1"><span class="n">4</span><h4>Two-station module</h4><p class="sub">Extend the rail by 1 m sections, add a third carriage and arm, add an oven or wok slot between the grill and the sides, and run two recipes at once.</p><div class="chips"><span class="chip"><b>3 to 4</b> months</span><span class="chip"><b>$30k to $50k</b></span></div><p class="out"><b>Output:</b> proof that the slice becomes the pod by addition only.</p></div>
+      <div class="card phase rv d2"><span class="n">5</span><h4>The full pod</h4><p class="sub">The 120 square foot box with a 20 ft rail, four to five arms, three grill modules, two woks, an oven, packing and lockers at the clean end. Same rail, same tool changer, same stations, same recipe files.</p><div class="chips"><span class="chip"><b>$185k</b> turnkey target</span><span class="chip"><b>90</b> meals/hr peak</span></div><p class="out"><b>Output:</b> <a href="index.html">the Infinite Kitchen Pod</a>. Nothing from the Mini Cell gets thrown away.</p></div>
+    </div>
+    <div class="total rv">
+      <div><div class="big">Through Phase 3: about 7 to 10 months and $40k to $60k.</div><p>With one builder. The first two phases, $3k to $6k and about ten weeks, retire four of the five hard problems before a single expensive arm is bought.</p></div>
+      <a class="btn btn-ghost" href="https://github.com/nicedreamzapp/infinite-kitchen-pod/blob/main/docs/mini-cell/PLAN.md">Full plan <span class="arrow">&rarr;</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section band" id="problems">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow">The five hard problems</span>
+      <h2>Each one has a cheap experiment.</h2>
+      <p class="lede muted">None of these needs a cobot to answer. Together the experiments cost about $570 and a few evenings, and every one of them has a fallback already written down.</p>
+    </div>
+    <div class="probs">
+      <div class="prob rv"><div><h4>The bag</h4><p>Getting a wet sous vide steak out of its bag and onto a lane without it sticking, sliding off or tearing wrong.</p><div class="exp"><span class="chip"><b>$40</b></span><span>A razor slitter fixture on plywood, a person holding tongs and using only arm-like motions, 50 bags. Count the failures and film them.</span></div><p class="ifnot"><b>If it is worse than 1 in 50:</b> switch to a bagless 135°F hot-hold rack and accept medium instead of medium-rare at the four hour mark.</p></div></div>
+      <div class="prob rv d1"><div><h4>Two carriages, one rail, no touching</h4><p>Including arm posture inside the shared band, where a folded arm and a reaching arm must never meet.</p><div class="exp"><span class="chip"><b>$300</b></span><span>The lease scheduler in the sim first (free), then a 2 m OpenBuilds rail with two stepper carriages carrying plywood arm silhouettes, 1,000 cycles overnight with a near-miss log.</span></div><p class="ifnot"><b>What it decides:</b> the segment length, the buffer and the tucked pose, before any real arm rides the rail.</p></div></div>
+      <div class="prob rv"><div><h4>Heat and grease at the arm</h4><p>A wrist parked over a 980°F broiler sees radiant heat and grease aerosol, and none of the cheap arms carry an IP rating.</p><div class="exp"><span class="chip"><b>$20</b></span><span>Thermocouples on a plywood arm silhouette parked over a real charbroiler for an hour at every pose the cook arm uses.</span></div><p class="ifnot"><b>What it decides:</b> the thermal envelope, and whether the answer is a shield, a standoff, or a shorter dwell.</p></div></div>
+      <div class="prob rv d1"><div><h4>Plate handling</h4><p>A wet, hot plate from the rack into a dishwasher slot and out again, every time, with a gripper that never changes tools.</p><div class="exp"><span class="chip"><b>$150</b></span><span>A printed two-prong fork gripper on any arm, 200 picks from a wet stack and 200 rack inserts, counting misses.</span></div><p class="ifnot"><b>If it fails:</b> redesign the plate rim, not the gripper. The plate is a 10 in 430 stainless steak plate with a 10 mm rim, so a magnet can hold it too.</p></div></div>
+      <div class="prob rv"><div><h4>Doneness without a probe</h4><p>Nothing gets inserted into the steak. Doneness has to come from bath temperature plus a sear table by thickness class.</p><div class="exp"><span class="chip"><b>$60</b></span><span>Steak, an instant-read thermometer, 12 steaks in three thickness classes. Build the sear table and see if the spread is under 5°F.</span></div><p class="ifnot"><b>What it decides:</b> whether thickness classes are enough, or the camera over the grill needs a thermal channel.</p></div></div>
+    </div>
+    <div class="cta rv"><a class="btn btn-ghost" href="https://github.com/nicedreamzapp/infinite-kitchen-pod/blob/main/docs/mini-cell/EXPERIMENTS.md">Every experiment, written up <span class="arrow">&rarr;</span></a></div>
+  </div>
+</section>
+
+<section class="section" id="bom">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow">Bill of materials</span>
+      <h2>Three tiers. Buy the cheap one first.</h2>
+      <p class="lede muted">Prices are listings seen in November 2026 and move with seller, tariffs and configuration. Treat them as budget numbers and get a live quote before ordering. No tariffs, shipping or labor included.</p>
+    </div>
+    <div class="bom">
+      <div class="card tier us rv">
+        <span class="tag">Tier 1 / Phase 1</span>
+        <h4>Cold mock cell</h4>
+        <div class="big">$3k to $6k <small>no heat, no water, real motion</small></div>
+        <ul class="lines">
+          <li><span>8 ft 4040 aluminum frame on casters, plywood top</span><span>$600</span></li>
+          <li><span>2 m belt-driven rail (two OpenBuilds 1 m bundles)</span><span>$608</span></li>
+          <li><span>Two self-propelled carriages: steppers, drivers, Teensy, CAN</span><span>$300</span></li>
+          <li><span>Cook arm, SO-101 class kit</span><span>$300</span></li>
+          <li><span>Dish arm: AgileX PiPER, 1.5 kg, carried into Phase 2 (or a second SO-101 for $300)</span><span>$3,000</span></li>
+          <li><span>Tool changer, tongs, printed fork gripper</span><span>$105</span></li>
+          <li><span>Plates, baskets, turntable, slitter fixture, station mockups, racks, foam steaks</span><span>$590</span></li>
+          <li><span>Cameras, compute, e-stop ring</span><span>$300 to $700</span></li>
+          <li class="sum"><span>Total</span><span>about $3,200 to $6,200</span></li>
+        </ul>
+        <p class="risk">What it buys: the recipe pipeline end to end on real hardware, the lease scheduler on real carriages, and 400 plate picks counted.</p>
+      </div>
+      <div class="card tier rv d1">
+        <span class="tag">Tier 2 / Phases 2 and 3</span>
+        <h4>Hot demo cell</h4>
+        <div class="big">$38k to $47k <small>shop with a hood, or booth with a ventless package; $44k to $54k with a 15% contingency</small></div>
+        <ul class="lines">
+          <li><span>Two AgileX PiPER arms, 1.5 kg, 626 mm reach</span><span>$5,500</span></li>
+          <li><span>Rail, carriages, tool changer, tongs, fork gripper, sleeves and shields</span><span>$3,320</span></li>
+          <li><span>Cold drawer, circulator, tank, sealer, 24 in IR charbroiler, slitter, grill camera, fume extractor</span><span>$7,150</span></li>
+          <li><span>Mash hopper, butter dropper, turntable, tool shelf, plating camera</span><span>$2,100</span></li>
+          <li><span>Window, scrape, dip tank, high-temp dishwasher, racks, thermal camera</span><span>$4,143</span></li>
+          <li><span>Stainless counter and chutes, glass enclosure, lighting, order screen, CIP</span><span>$9,600</span></li>
+          <li><span>Compute, safety package, fire suppression, plates and tools</span><span>$6,400</span></li>
+          <li><span>Ventless hood package, booth only (a shop with a Type I hood pays $0)</span><span>$0 to $9,000</span></li>
+          <li class="sum"><span>Subtotal</span><span>about $38,000 to $47,000</span></li>
+        </ul>
+        <p class="risk">Risks at this tier: no IP-rated arms (keep the dish arm behind a splash shield), a thin payload margin on a loaded plate, and a smaller software ecosystem than the bigger cobots.</p>
+      </div>
+      <div class="card tier rv d2">
+        <span class="tag">Tier 3 / mid tier</span>
+        <h4>Mid tier, two cobots</h4>
+        <div class="big">About $170k <small>about $195k with a 15% contingency</small></div>
+        <ul class="lines">
+          <li><span>Two FANUC CRX-10iA/L food-grade, the full pod's arm</span><span>$80,000</span></li>
+          <li><span>Integration and commissioning</span><span>$15,000</span></li>
+          <li><span>Stainless washdown rail, two carriages</span><span>$10,000</span></li>
+          <li><span>Ventless hood with fire suppression</span><span>$8,400</span></li>
+          <li><span>Infrared overfire broiler</span><span>$8,090</span></li>
+          <li><span>Stainless counter, frame and glass</span><span>$8,000</span></li>
+          <li><span>Dishwasher</span><span>$7,000</span></li>
+          <li><span>Arm washdown jackets</span><span>$6,000</span></li>
+          <li><span>Safety scanners, curtain, e-stops</span><span>$5,000</span></li>
+          <li><span>Cold drawer</span><span>$4,650</span></li>
+          <li><span>Tool changers, sensors, compute, dispensers, drives, rinse station, bath, plates, lighting</span><span>$17,550</span></li>
+          <li class="sum"><span>Subtotal</span><span>about $170,000</span></li>
+        </ul>
+        <p class="risk">This is the tier that runs in a real shop with a hood and a health permit. In between: two xArm 6 on their own 700 mm linear motors is about $27,000 for arms and rails, but each arm gets its own short track instead of one shared rail.</p>
+      </div>
+    </div>
+    <p class="note rv">Every line, with the source it was seen at, is in <a href="https://github.com/nicedreamzapp/infinite-kitchen-pod/blob/main/docs/mini-cell/BOM.md">docs/mini-cell/BOM.md</a>.</p>
+  </div>
+</section>
+
+<section class="section band" id="scale">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow">Scaling</span>
+      <h2>The demo is a slice. The pod is just more slices.</h2>
+      <p class="lede muted">Adding an arm is adding a carriage. Adding a station is adding rail. A recipe written on the Mini Cell runs unchanged on the pod because it is addressed to station types, not positions.</p>
+    </div>
+    <div class="scale">
+      <div class="card us rv"><span class="k">Now</span><h4>Mini Cell</h4><p>7 ft rail, two arms, one grill module, one sides module, one wash module. Steak, asparagus and mash. 28 square feet.</p><div class="chips"><span class="chip"><b>2</b> arms</span><span class="chip"><b>about 30</b> plates/hr</span></div></div>
+      <div class="card rv d1"><span class="k">Phase 4</span><h4>Two-station module</h4><p>A 12 to 14 ft rail, a third arm, and an oven or wok module between the grill and the sides. The new arm takes a new home station and a new shared handoff table.</p><div class="chips"><span class="chip"><b>3</b> arms</span><span class="chip"><b>2</b> recipes at once</span></div></div>
+      <div class="card rv d2"><span class="k">Phase 5</span><h4>The full pod</h4><p>The 120 square foot box with a 20 ft rail or a U rail, four to five arms, three grill modules, two woks, an oven, packing and lockers at the clean end.</p><div class="chips"><span class="chip"><b>4 to 5</b> arms</span><span class="chip"><b>90</b> meals/hr</span></div></div>
+    </div>
+    <div class="subhead rv" style="margin-top:46px"><h3>Identical at every size</h3></div>
+    <div class="same rv d1">
+      <div><span><b>The rail.</b> One profile, a bolt-together rack or belt drive in 1 m sections, each carriage self-propelled with its own motor and drive, on one bus.</span></div>
+      <div><span><b>The carriage and tool changer.</b> One coupling spec, one holster spec, from the cold mock to the pod.</span></div>
+      <div><span><b>The station interface.</b> Every station is a 12 inch slot on a fixed mounting plane with a quick-connect for 24 V, Ethernet, water and drain, plus a descriptor file that says what it is, what it accepts and what poses it offers.</span></div>
+      <div><span><b>The plate, the basket and the tongs.</b> One plate, one basket, two tongs, one gripper per arm. No one-off dishware.</span></div>
+      <div><span><b>The recipe format.</b> A list of steps addressed to station types ("grill.place", "dispense 150 g", "plate.rotate"), and the scheduler maps types to the slots that exist in that cell.</span></div>
+      <div><span><b>The safety model.</b> Non-passing arms, segment and station leases, the tucked pose, an interlocked door. Scripted, taught poses with vision for verification; learned manipulation comes later, for the bag above all.</span></div>
+    </div>
+    <div class="cta rv"><a class="btn btn-gold" href="index.html">See the full pod <span class="arrow">&rarr;</span></a><a class="btn btn-ghost" href="https://github.com/nicedreamzapp/infinite-kitchen-pod/blob/main/sim/README.md">The simulation</a></div>
+  </div>
+</section>
+
+<section class="section" id="docs">
+  <div class="wrap">
+    <div class="head rv"><span class="eyebrow">Read the plan</span><h2>Everything is written down.</h2><p class="lede muted">Check the math, run the sim, and tell us where it is wrong.</p></div>
+    <div class="docs">
+      <a class="doc rv" href="https://github.com/nicedreamzapp/infinite-kitchen-pod/blob/main/docs/mini-cell/README.md"><span class="k">Overview</span><h4>Mini Cell README</h4><p>What it is, what it cooks, the layout and why the stations are in that order.</p></a>
+      <a class="doc rv d1" href="https://github.com/nicedreamzapp/infinite-kitchen-pod/blob/main/docs/mini-cell/PLAN.md"><span class="k">Plan</span><h4>Phased build plan</h4><p>Phase 0 to 5, each with its cost, time, parts and the output that proves it.</p></a>
+      <a class="doc rv d2" href="https://github.com/nicedreamzapp/infinite-kitchen-pod/blob/main/docs/mini-cell/EXPERIMENTS.md"><span class="k">Experiments</span><h4>The five hard problems</h4><p>Each experiment step by step, what counts as a pass, and the fallback if it fails.</p></a>
+      <a class="doc rv" href="https://github.com/nicedreamzapp/infinite-kitchen-pod/blob/main/docs/mini-cell/BOM.md"><span class="k">BOM</span><h4>Bill of materials</h4><p>Every line in all three tiers, with the listing it was seen at.</p></a>
+      <a class="doc rv d1" href="https://github.com/nicedreamzapp/infinite-kitchen-pod/blob/main/sim/README.md"><span class="k">Sim</span><h4>The digital twin</h4><p>The Phase 0 scene: stations, two arms on a rail, the lease scheduler and the recipe format.</p></a>
+      <a class="doc rv d2" href="index.html"><span class="k">The pod</span><h4>Infinite Kitchen Pod</h4><p>The 120 square foot kitchen the Mini Cell grows into.</p></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <span class="brand">Infinite <b style="color:var(--gold);font-weight:500">Kitchen</b> Pod</span>
+      <p>The Mini Cell: two arms, one rail, 28 square feet. Start small, scale straight up.</p>
+      <p>Hardware design under <a href="LICENSE">CERN-OHL-S-2.0</a>. Documentation and images under <a href="LICENSE-DOCS">CC BY-SA 4.0</a>. Copyright Matt Macosko.</p>
+    </div>
+    <div><h5>Mini Cell docs</h5><ul><li><a href="https://github.com/nicedreamzapp/infinite-kitchen-pod/blob/main/docs/mini-cell/README.md">README</a></li><li><a href="https://github.com/nicedreamzapp/infinite-kitchen-pod/blob/main/docs/mini-cell/PLAN.md">PLAN</a></li><li><a href="https://github.com/nicedreamzapp/infinite-kitchen-pod/blob/main/docs/mini-cell/EXPERIMENTS.md">EXPERIMENTS</a></li><li><a href="https://github.com/nicedreamzapp/infinite-kitchen-pod/blob/main/docs/mini-cell/BOM.md">BOM</a></li><li><a href="https://github.com/nicedreamzapp/infinite-kitchen-pod/blob/main/sim/README.md">Simulation</a></li></ul></div>
+    <div><h5>Project</h5><ul><li><a href="index.html">The Infinite Kitchen Pod</a></li><li><a href="docs/infinite-kitchen-brochure-web.pdf">Investor brochure (PDF)</a></li><li><a href="https://github.com/nicedreamzapp/infinite-kitchen-pod">GitHub repo</a></li><li><a href="index.html#help">Help wanted</a></li></ul></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  function onScroll(){nav.classList.toggle('solid',window.scrollY>40);}
+  onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+  var els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px',threshold:0.08});
+    els.forEach(function(el){io.observe(el);});
+  } else { els.forEach(function(el){el.classList.add('in');}); }
+})();
+</script>
+</body>
+</html>
