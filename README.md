@@ -198,3 +198,7 @@ This is a concept with real open problems. Each one below is a [help wanted issu
 - **Documentation and images** (this README, the site, the brochure, `docs/` and `Images/`): [Creative Commons Attribution-ShareAlike 4.0](LICENSE-DOCS) (CC BY-SA 4.0)
 
 Copyright Matt Macosko.
+
+---
+
+**More from me:** [Claude Code Local](https://github.com/nicedreamzapp/claude-code-local), Claude Code on your own computer when your usage runs out · [MLX models on Hugging Face](https://huggingface.co/divinetribe) · [all my projects](https://github.com/nicedreamzapp)
